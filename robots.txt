@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Замени АДРЕС на адрес своего сайта, например https://bafer.github.io/misfitz-news
+Sitemap: АДРЕС/sitemap.xml

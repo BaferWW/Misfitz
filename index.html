@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misfitz News — русское сообщество MISFITZ | Новости, переводы патчноутов, установка</title>
+<meta name="description" content="MISFITZ от Antihero Studios — мобильный экстракшен-шутер. Русскоязычное сообщество: переводы патчноутов, новости, как скачать игру и чат.">
+<meta name="theme-color" content="#0b0b10">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff3d2e'/%3E%3Ctext x='32' y='47' font-family='Arial Black,Arial' font-size='36' font-weight='900' fill='%23fff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== ЦВЕТА САЙТА: меняй здесь ===== */
+:root{
+  --bg:#0b0b10; --bg2:#12121a; --card:#181824; --line:rgba(255,255,255,.09);
+  --text:#f4f2ee; --muted:#a9a6b3;
+  --red:#ff3d2e; --blue:#3d6bff; --lime:#c6ff3d; --yellow:#ffd23d;
+  --tg:#2aabee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Manrope',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(1140px,92%);margin:0 auto}
+h1,h2,h3,.display{font-family:'Unbounded',sans-serif;line-height:1.15}
+section{padding:72px 0}
+section + section{padding-top:0}
+
+/* ---------- header ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,11,16,.8);border-bottom:1px solid var(--line)}
+.nav .container{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Unbounded';font-weight:900;font-size:18px;letter-spacing:.5px}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--red);display:grid;place-items:center;font-size:17px;color:#fff;box-shadow:0 4px 14px rgba(255,61,46,.45)}
+.logo em{font-style:normal;color:var(--red)}
+.nav-links{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:15px}
+.nav-links a{color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:#fff}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;padding:14px 26px;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 28px rgba(255,61,46,.35)}
+.btn-red:hover{background:#ff5346}
+.btn-tg{background:var(--tg);color:#fff;box-shadow:0 8px 28px rgba(42,171,238,.3)}
+.btn-tg:hover{background:#3cb8f5}
+.btn-dark{background:#000;color:#fff}
+.btn-dark:hover{background:#15161b}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+.btn-ghost:hover{border-color:#fff}
+.btn-sm{padding:10px 20px;font-size:14px}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(100svh,860px);display:flex;align-items:center;padding:130px 0 70px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(ellipse at 82% 8%,rgba(61,107,255,.38),transparent 55%),
+  radial-gradient(ellipse at 8% 92%,rgba(255,61,46,.3),transparent 50%),
+  linear-gradient(180deg,#0b0b10 0%,#14121f 100%)}
+.hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-18%;height:62%;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:64px 40px;transform:perspective(520px) rotateX(64deg);transform-origin:center top;mask-image:linear-gradient(to bottom,#000 20%,transparent 95%);-webkit-mask-image:linear-gradient(to bottom,#000 20%,transparent 95%)}
+.hero-inner{display:grid;grid-template-columns:1.16fr .84fr;gap:56px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--lime);margin-bottom:24px}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(34px,5.4vw,68px);font-weight:900;text-transform:uppercase;letter-spacing:-.5px}
+.hero h1 .row{display:block;overflow:hidden}
+.hero h1 .row span{display:block;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .row:nth-child(2) span{animation-delay:.08s}
+.hero h1 .row:nth-child(3) span{animation-delay:.16s}
+.hero h1 .stroke{color:transparent;-webkit-text-stroke:2px #fff;letter-spacing:-1px}
+.hero h1 .accent{color:var(--red)}
+@keyframes rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
+.hero .sub{margin:26px 0 34px;max-width:520px;color:var(--muted);font-size:18px}
+.hero .sub b{color:#fff}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+.hero-stats{display:flex;gap:36px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.hero-stats div b{display:block;font-family:'Unbounded';font-size:24px;font-weight:800}
+.hero-stats div span{font-size:13px;color:var(--muted)}
+
+/* phone mock */
+.phone-wrap{display:flex;justify-content:center;perspective:1200px}
+.phone{width:min(300px,80%);border-radius:44px;background:#05050a;border:3px solid #2a2a38;padding:12px;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04) inset,0 0 120px rgba(255,61,46,.18);transform:rotateY(-14deg) rotateX(4deg);animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotateY(-14deg) rotateX(4deg) translateY(0)}50%{transform:rotateY(-11deg) rotateX(3deg) translateY(-14px)}}
+.screen{width:100%;height:600px;border-radius:34px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 20%,#2a1b3d 0%,#0d0b16 60%),#0d0b16;display:flex;flex-direction:column}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:90px;height:22px;border-radius:12px;background:#000;z-index:3}
+.app{display:flex;align-items:center;gap:9px;padding:36px 16px 10px}
+.app .avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--red),#ff9a3d);flex:none}
+.app .who{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app .who b{display:block;font-size:13px}
+.app .who span{display:block;font-size:11px;color:var(--lime)}
+.app .tg-ic{margin-left:auto;width:24px;height:24px;border-radius:50%;background:var(--tg);display:grid;place-items:center}
+.app .tg-ic svg{width:13px;height:13px;fill:#fff}
+.post{margin:6px 12px;padding:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:18px;font-size:12.5px;line-height:1.5;animation:slidein .7s .6s both}
+.post + .post{animation-delay:1.2s}
+.post h4{font-size:13.5px;margin-bottom:6px}
+.post .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-bottom:8px}
+.tag.red{background:rgba(255,61,46,.18);color:#ff7a6d}
+.tag.blue{background:rgba(61,107,255,.2);color:#8aa8ff}
+.tag.lime{background:rgba(198,255,61,.15);color:var(--lime)}
+.post .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:8px}
+.post .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--yellow));animation:grow 1.4s 1.5s both}
+@keyframes grow{from{width:0}to{width:72%}}
+.post .bar.b2 i{background:linear-gradient(90deg,var(--blue),#8aa8ff);animation-delay:2.1s;animation-name:grow2}
+@keyframes grow2{from{width:0}to{width:46%}}
+@keyframes slidein{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.sticker{margin:auto;width:96px;height:96px;border-radius:26px;background:linear-gradient(135deg,var(--red),#ff8a3d);display:grid;place-items:center;font-family:'Unbounded';font-weight:900;font-size:44px;color:#fff;transform:rotate(-8deg);box-shadow:0 16px 40px rgba(255,61,46,.45);animation:pop .6s 2.4s both}
+@keyframes pop{from{transform:scale(.4) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
+.reactions{display:flex;gap:6px;padding:10px 16px 16px;justify-content:center}
+.reactions span{font-size:20px;opacity:.5;transition:.2s;cursor:default}
+.reactions span:hover{opacity:1;transform:scale(1.2)}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--red);color:#fff;overflow:hidden;padding:14px 0;transform:rotate(-1.2deg) scale(1.02);margin:-10px 0 30px}
+.ticker-track{display:flex;gap:40px;width:max-content;animation:scroll 26s linear infinite;font-family:'Unbounded';font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+.ticker-track span{display:flex;align-items:center;gap:34px}
+.ticker-track i{font-style:normal;opacity:0;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.85);flex:none;margin:0 14px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+.sec-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);align-items:end;gap:24px 72px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(26px,3.6vw,44px);font-weight:800;text-transform:uppercase}
+.sec-head h2 em{font-style:normal;color:var(--red)}
+.sec-head p{color:var(--muted);font-size:16px;padding-bottom:6px}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:12px}
+
+/* about */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{display:flex;flex-direction:column}
+.card p{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.22)}
+.card .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;margin-bottom:18px;background:linear-gradient(135deg,rgba(255,61,46,.35),rgba(61,107,255,.35))}
+.card h3{font-size:18px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px}
+
+/* social */
+.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.social-card{position:relative;border-radius:26px;padding:36px;overflow:hidden;display:flex;flex-direction:column;gap:16px;min-height:300px;border:1px solid var(--line)}
+.social-card.tg{background:linear-gradient(135deg,#1b5d8a,#2aabee 70%)}
+.social-card.x{background:linear-gradient(135deg,#050507,#1a1f26)}
+.social-card::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.1)}
+.social-card .big-ic{width:58px;height:58px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.social-card .big-ic svg{width:30px;height:30px;fill:#fff}
+.social-card h3{font-size:26px}
+.social-card p{color:rgba(255,255,255,.82);max-width:400px}
+.social-card .handle{font-family:'Unbounded';font-size:14px;opacity:.85}
+.social-card .btn{margin-top:auto;align-self:flex-start;background:#fff;color:#111}
+.social-card .list{list-style:none;display:grid;gap:8px;font-size:15px}
+.social-card .list li{display:flex;gap:10px;align-items:center}
+.social-card .list li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none}
+.social-card.tg .list li::before{background:#fff}
+
+/* content / posts */
+.posts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.post-card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .25s,border-color .25s;display:flex;flex-direction:column}
+.post-card:hover{transform:translateY(-6px);border-color:rgba(255,61,46,.5)}
+.post-card .thumb{height:120px;display:grid;place-items:center;font-size:44px;background:linear-gradient(135deg,var(--c1,#ff3d2e),var(--c2,#3d6bff))}
+.post-card .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post-card .tag{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.08)}
+.post-card h3{font-size:16px;line-height:1.35}
+.post-card p{font-size:14px;color:var(--muted);flex:1}
+.post-card .go{font-size:13px;font-weight:700;color:var(--red)}
+
+/* characters */
+.chars{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.char{position:relative;border-radius:20px;padding:22px 16px;text-align:center;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .25s}
+.char:hover{transform:translateY(-6px) rotate(-1deg)}
+.char .face{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),transparent 60%),var(--c);box-shadow:0 10px 24px color-mix(in srgb,var(--c) 55%,transparent)}
+.char h3{font-size:17px}
+.char .role{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--c);margin:2px 0 10px}
+.char p{font-size:12.5px;color:var(--muted);line-height:1.45}
+.char .num{position:absolute;top:10px;right:12px;font-family:'Unbounded';font-size:11px;color:rgba(255,255,255,.25)}
+
+/* download */
+.dl{background:linear-gradient(135deg,#1a0f14,#14121f 60%,#0f1a33);border:1px solid var(--line);border-radius:30px;padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.dl h2{font-size:clamp(24px,3.2vw,38px);font-weight:800;text-transform:uppercase}
+.dl h2 em{font-style:normal;color:var(--lime)}
+.dl p{color:var(--muted);margin-top:14px}
+.dl .steps{list-style:none;counter-reset:s;display:grid;gap:14px}
+.dl .steps li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.dl .steps li::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-family:'Unbounded';font-size:12px;font-weight:800}
+.dl-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.dl .btn{white-space:normal;text-align:center}
+.note{margin-top:16px;font-size:13px;color:var(--muted)}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px;transition:border-color .2s}
+details[open]{border-color:rgba(255,61,46,.45)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:18px;height:18px;position:relative;transition:transform .25s}
+summary::after::before,summary::after::after{content:"";position:absolute;left:0;top:8px;width:18px;height:3px;border-radius:2px;background:var(--red);transition:transform .25s}
+summary::after::after{transform:rotate(90deg)}
+details[open] summary::after::after{transform:rotate(0)}
+details p{padding:0 0 18px;color:var(--muted);font-size:15px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0 30px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot .soc{display:flex;gap:10px}
+.foot .soc a{width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;transition:.2s}
+.foot .soc a:hover{background:#fff;transform:translateY(-3px)}
+.foot .soc a:hover svg{fill:#111}
+.foot .soc svg{width:18px;height:18px;fill:#fff}
+.foot small{color:var(--muted);font-size:13px;line-height:1.5;max-width:620px}
+
+/* to top */
+.top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:900;opacity:0;pointer-events:none;transition:.3s;z-index:40;box-shadow:0 10px 30px rgba(255,61,46,.4)}
+.top.show{opacity:1;pointer-events:auto}
+.top::before{content:"";width:12px;height:12px;border-left:3px solid #fff;border-top:3px solid #fff;transform:rotate(45deg) translate(2px,2px)}
+
+/* reveal */
+.rv{transition:opacity .7s,transform .7s}
+.anim .rv{opacity:0;transform:translateY(26px)}
+.anim .rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .phone-wrap{display:none}
+  .phone{width:210px;transform:none;animation:none}
+  .screen{height:420px}
+  .post + .post{display:none}
+  .hero{min-height:auto;padding-top:108px;padding-bottom:40px}
+  .cards{grid-template-columns:1fr}
+  .social-grid{grid-template-columns:1fr}
+  .posts{grid-template-columns:repeat(2,1fr)}
+  .chars{grid-template-columns:repeat(3,1fr)}
+  .dl{grid-template-columns:1fr;padding:32px}
+  .nav-links{display:none}
+  .sec-head{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  section{padding:52px 0}
+  .dl-actions .btn{flex:1 1 100%}
+  .hero h1{font-size:clamp(26px,8.2vw,34px)}
+  .hero h1 .stroke{-webkit-text-stroke:0;color:#fff}
+  .nav .logo{font-size:15px;gap:7px}
+  .nav .logo em{display:none}
+  .nav-cta{padding:9px 14px;font-size:13px}
+  .nav .container{gap:10px}
+  .posts{grid-template-columns:1fr}
+  .chars{grid-template-columns:repeat(2,1fr)}
+  .hero-stats{gap:18px 28px;flex-wrap:wrap}
+  .hero-stats div b{font-size:21px}
+  .btn{font-size:15px;padding:13px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .anim .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav">
+  <div class="container">
+    <a class="logo" href="#top"><span class="logo-mark">M</span>Misfitz<em>News</em></a>
+    <nav class="nav-links">
+      <a href="#about">Об игре</a>
+      <a href="#social">Сообщество</a>
+      <a href="#content">Контент</a>
+      <a href="#chars">Мизфиты</a>
+      <a href="skachat.html">Скачать</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-tg btn-sm nav-cta" href="https://t.me/MisfitzCommunity" data-l="tg" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.8 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13.1 1.5 11.6c-1-.3-1-1 .2-1.5l18.8-7.2c.9-.3 1.6.2 1.4 1.4z"/></svg>
+      Подписаться
+    </a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <div>
+      <span class="hero-badge"><i></i>Русскоязычное сообщество MISFITZ</span>
+      <h1>
+        <span class="row"><span>Лутай.</span></span>
+        <span class="row"><span class="stroke">Объединяйся.</span></span>
+        <span class="row"><span><span class="accent">Эвакуируйся.</span></span></span>
+      </h1>
+      <p class="sub">MISFITZ — мобильный экстракшен-шутер от Antihero Studios (экс‑Supercell и King). 16 игроков, забеги по 2,5–7 минут, реликвии, союзники и предательства. Мы переводим патчноуты, собираем новости и объясняем, <b>как скачать игру из России</b> — всё в одном Telegram‑канале.</p>
+      <div class="hero-actions">
+        <a class="btn btn-tg" href="https://t.me/MisfitzCommunity" data-l="tg" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.8 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13.1 1.5 11.6c-1-.3-1-1 .2-1.5l18.8-7.2c.9-.3 1.6.2 1.4 1.4z"/></svg>
+          Telegram‑канал
+        </a>
+        <a class="btn btn-dark" href="https://x.com/BaferWW" data-l="x" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.9 7.9L23.2 22h-6.4l-5-6.6L6 22H2.9l7.4-8.5L2 2h6.6l4.5 6 5.8-6zm-1.1 18h1.7L7.6 3.9H5.7L17.8 20z"/></svg>
+          Bafer в X
+        </a>
+        <a class="btn btn-ghost" href="skachat.html">Как скачать</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>16</b><span>игроков в забеге</span></div>
+        <div><b>2,5–7</b><span>минут длится забег</span></div>
+        <div><b>83 500+</b><span>игроков в пре‑альфе</span></div>
+      </div>
+    </div>
+
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="app">
+            <div class="avatar"></div>
+            <div class="who"><b>Misfitz News</b><span>канал сообщества</span></div>
+            <div class="tg-ic"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.8 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13.1 1.5 11.6c-1-.3-1-1 .2-1.5l18.8-7.2c.9-.3 1.6.2 1.4 1.4z"/></svg></div>
+          </div>
+          <div class="post">
+            <span class="tag red">Патчноут</span>
+            <h4>Обновление: Баланс и Scrapzilla</h4>
+            Воскрешение быстрее, у мизфитов в нокауте +50% HP, тиммейты больше не активируют твои мины.
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="post">
+            <span class="tag blue">Гайд</span>
+            <h4>Как установить APKS на Android</h4>
+            Пошагово: ApkMirror → установка → запуск.
+            <div class="bar b2"><i></i></div>
+          </div>
+          <div class="sticker">M</div>
+          <div class="reactions"><span>🔥</span><span>👍</span><span>🤯</span><span>❤️</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TICKER ===================== -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Лутай <i></i> Объединяйся <i></i> Эвакуируйся <i></i> Переводы патчноутов <i></i> Вики и статистика <i></i> Чат сообщества <i></i> 16 игроков <i></i> Реликвии <i></i></span>
+    <span>Лутай <i></i> Объединяйся <i></i> Эвакуируйся <i></i> Переводы патчноутов <i></i> Вики и статистика <i></i> Чат сообщества <i></i> 16 игроков <i></i> Реликвии <i></i></span>
+  </div>
+</div>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about">
+  <div class="container">
+    <div class="sec-head rv">
+      <div>
+        <span class="kicker">Что такое MISFITZ</span>
+        <h2>Не просто шутер. <em>Социальная игра</em>, где решаешь, кому доверять</h2>
+      </div>
+      <p>MISFITZ — первый проект Antihero Studios, команды из ветеранов Clash Royale, Brawl Stars и Candy Crush. Бесплатно, без рекламы, для iOS и Android.</p>
+    </div>
+    <div class="cards">
+      <article class="card rv">
+        <div class="ico">🕵️</div>
+        <h3>Заброс</h3>
+        <p>16 игроков делят улицы мира ZERO — постоянного, без таймера матча. Вид сверху: одним пальцем двигаешься, другим целишься, есть авто‑прицел. Забег длится 2,5–7 минут.</p>
+      </article>
+      <article class="card rv">
+        <div class="ico">💎</div>
+        <h3>Лутай и дружись</h3>
+        <p>Собирай реликвии — осколки украденной культуры. Объединяйся с незнакомцами, чтобы вскрыть хранилище и поделить добычу, или заходи с друзьями.</p>
+      </article>
+      <article class="card rv">
+        <div class="ico">🚁</div>
+        <h3>Эвакуируйся или умри</h3>
+        <p>Умрёшь до эвакуации — потеряешь золотые болты, снаряжение и реликвии. Всё, что куплено, остаётся с тобой. Союз можно разорвать в любой момент — но с обратным отсчётом, чтобы второй игрок это видел.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOCIAL ===================== -->
+<section id="social">
+  <div class="container">
+    <div class="sec-head rv">
+      <div>
+        <span class="kicker">Сообщество</span>
+        <h2>Присоединяйся <em>к&nbsp;нам</em></h2>
+      </div>
+      <p>Всё главное — в Telegram. Гайды, геймплей и анонсы — в X. Только по делу.</p>
+    </div>
+    <div class="social-grid">
+      <article class="social-card tg rv">
+        <div class="big-ic"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.8 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13.1 1.5 11.6c-1-.3-1-1 .2-1.5l18.8-7.2c.9-.3 1.6.2 1.4 1.4z"/></svg></div>
+        <div>
+          <h3>Misfitz News</h3>
+          <div class="handle">t.me/MisfitzCommunity</div>
+        </div>
+        <p>Русскоязычный канал по MISFITZ: переводы патчноутов, новости игры, инструкции по установке и ссылки на вики, статистику и чат.</p>
+        <ul class="list">
+          <li>Переводы патчноутов на русский</li>
+          <li>Новости и анонсы игры</li>
+          <li>Как скачать и установить игру из России</li>
+          <li>Вики, статистика, таблица лидеров и чат</li>
+        </ul>
+        <a class="btn" href="https://t.me/MisfitzCommunity" data-l="tg" target="_blank" rel="noopener">Подписаться на канал</a>
+      </article>
+      <article class="social-card x rv">
+        <div class="big-ic"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.9 7.9L23.2 22h-6.4l-5-6.6L6 22H2.9l7.4-8.5L2 2h6.6l4.5 6 5.8-6zm-1.1 18h1.7L7.6 3.9H5.7L17.8 20z"/></svg></div>
+        <div>
+          <h3>Bafer Misfitz</h3>
+          <div class="handle">@BaferWW</div>
+        </div>
+        <p>Автор канала в X: гайды, сборки, геймплей и новости MISFITZ и других мобильных игр.</p>
+        <ul class="list">
+          <li>Гайды и сборки</li>
+          <li>Геймплей и находки из забегов</li>
+          <li>Анонсы нового в канале</li>
+        </ul>
+        <a class="btn" href="https://x.com/BaferWW" data-l="x" target="_blank" rel="noopener">Подписаться в X</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTENT ===================== -->
+<section id="content">
+  <div class="container">
+    <div class="sec-head rv">
+      <div>
+        <span class="kicker">Что ты получишь</span>
+        <h2>Контент, <em>который экономит время</em></h2>
+      </div>
+      <p>Всё, что нужно знать игроку, — на русском и в одном месте.</p>
+    </div>
+    <div class="posts">
+      <a class="post-card rv" href="https://t.me/s/MisfitzCommunity" target="_blank" rel="noopener" style="--c1:#ff3d2e;--c2:#ff8a3d">
+        <div class="thumb">📜</div>
+        <div class="body">
+          <span class="tag" style="color:#ff8a8a">Патчноут</span>
+          <h3>Переводы обновлений</h3>
+          <p>Полный перевод каждого патчноута: баланс, карты, исправления и новинки.</p>
+          <span class="go">Читать в канале →</span>
+        </div>
+      </a>
+      <a class="post-card rv" href="https://t.me/s/MisfitzCommunity" target="_blank" rel="noopener" style="--c1:#3d6bff;--c2:#8aa8ff">
+        <div class="thumb">📚</div>
+        <div class="body">
+          <span class="tag" style="color:#9db7ff">База знаний</span>
+          <h3>Вики и статистика</h3>
+          <p>Ссылки на вики Misfitz, официальный сайт со статистикой и таблицей лидеров.</p>
+          <span class="go">Читать в канале →</span>
+        </div>
+      </a>
+      <a class="post-card rv" href="https://t.me/s/MisfitzCommunity" target="_blank" rel="noopener" style="--c1:#c6ff3d;--c2:#3dd6a3">
+        <div class="thumb">📰</div>
+        <div class="body">
+          <span class="tag" style="color:var(--lime)">Новости</span>
+          <h3>Новости игры</h3>
+          <p>Запуски в новых странах, главы, технические работы и планы разработчиков.</p>
+          <span class="go">Читать в канале →</span>
+        </div>
+      </a>
+      <a class="post-card rv" href="https://t.me/s/MisfitzCommunity" target="_blank" rel="noopener" style="--c1:#ffd23d;--c2:#ff8a3d">
+        <div class="thumb">📥</div>
+        <div class="body">
+          <span class="tag" style="color:#ffd97a">Установка</span>
+          <h3>Как скачать из России</h3>
+          <p>APK с инструкцией и установка APKS через ApkMirror — всё, чтобы запустить игру, если её нет в твоём сторе.</p>
+          <span class="go">Читать в канале →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CHARACTERS ===================== -->
+<section id="chars">
+  <div class="container">
+    <div class="sec-head rv">
+      <div>
+        <span class="kicker">Ростер</span>
+        <h2>Выбери <em>своего мизфита</em></h2>
+      </div>
+      <p>Шесть персонажей, каждый со своим стилем боя. Всех можно открыть бесплатно, просто играя. У каждого — своё дерево навыков.</p>
+    </div>
+    <div class="chars">
+      <article class="char rv" style="--c:#ff8a3d"><span class="num">1/6</span><div class="face">💥</div><h3>Ray</h3><div class="role">Chaos Engine</div><p>Лазерный бластер и гигантский луч. Без плана и без страха.</p></article>
+      <article class="char rv" style="--c:#ffd23d"><span class="num">2/6</span><div class="face">⚡</div><h3>Rush</h3><div class="role">Opportunist</div><p>Сюрикены‑спиннеры и рывок на роликах. Украл — и исчез.</p></article>
+      <article class="char rv" style="--c:#3d6bff"><span class="num">3/6</span><div class="face">🎵</div><h3>Beat</h3><div class="role">Sonic Tank</div><p>Брейкдансер с бумбоксом: конус звука и удар на 360°.</p></article>
+      <article class="char rv" style="--c:#ff5fa2"><span class="num">4/6</span><div class="face">💋</div><h3>Gloss</h3><div class="role">Fashion Healer</div><p>Лечит команду и бьёт сразу. Каждый бой — её подиум.</p></article>
+      <article class="char rv" style="--c:#8f6bff"><span class="num">5/6</span><div class="face">👁️</div><h3>Shade</h3><div class="role">Ghost Watcher</div><p>Снайпер с щупальцами‑ловушками. Ждёт в темноте и не промахивается.</p></article>
+      <article class="char rv" style="--c:#2ee6a6"><span class="num">6/6</span><div class="face">🎨</div><h3>Drip</h3><div class="role">Street Artist</div><p>Бот ZERO, перепрошитый в художника: струя краски и токсичный рывок.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DOWNLOAD ===================== -->
+<section id="download">
+  <div class="container">
+    <div class="dl rv">
+      <div>
+        <span class="kicker">Установка</span>
+        <h2>Как играть <em>из России</em></h2>
+        <p>Игра недоступна в российском App Store и Google Play, но играть можно — на русском языке и бесплатно. Внутриигровые покупки в России отключены. Вот короткая версия.</p>
+        <div class="dl-actions">
+          <a class="btn btn-red" href="skachat.html">Подробная инструкция</a>
+          <a class="btn btn-tg" href="https://t.me/MisfitzCommunity" data-l="tg" target="_blank" rel="noopener">APKS в канале</a>
+                  </div>
+        <p class="note">Файл обновления и APKS выкладываются в канале вместе с инструкцией. Скачивай только из канала.</p>
+      </div>
+      <ol class="steps">
+        <li><span><b>Подпишись на канал</b> Misfitz News — там APK/APKS с инструкцией и все обновления.</span></li>
+        <li><span><b>Android:</b> установи ApkMirror (установщик APKS) и открой в нём файл из канала.</span></li>
+        <li><span><b>iPhone:</b> ищи MISFITZ в App Store. Доступность зависит от страны твоего Apple ID — подробности в инструкции.</span></li>
+        <li><span><b>Заходи и играй:</b> русский язык в игре есть, прогресс перенесётся на глобальный запуск.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section id="faq">
+  <div class="container">
+    <div class="sec-head rv" style="grid-template-columns:1fr;text-align:center;justify-items:center">
+      <div style="margin:0 auto">
+        <span class="kicker">FAQ</span>
+        <h2>Частые <em>вопросы</em></h2>
+      </div>
+    </div>
+    <div class="faq">
+      <details class="rv" open>
+        <summary>Что такое MISFITZ?</summary>
+        <p>MISFITZ — социальный экстракшен-шутер для iOS и Android от Antihero Studios, команды из бывших разработчиков Supercell и King (Clash Royale, Brawl Stars, Candy Crush). 16 игроков, забеги по 2,5–7 минут, реликвии, союзы и предательства. Бесплатно и без рекламы.</p>
+      </details>
+      <details class="rv">
+        <summary>Игра недоступна в России. Как играть?</summary>
+        <p>Русский язык в игре есть, но скачивание из России ограничено, а внутриигровые покупки отключены. На Android ставится APKS‑файл через ApkMirror Installer, на iPhone всё зависит от страны Apple ID. Пошагово — на странице <a href="skachat.html" style="color:#fff;text-decoration:underline">«Как скачать Misfitz в России»</a>.</p>
+      </details>
+      <details class="rv">
+        <summary>Кто такие мизфиты?</summary>
+        <p>Играбельные персонажи: Ray, Rush, Beat, Gloss, Shade и Drip. У каждого своя атака, особый навык и дерево развития. Все открываются бесплатно за игру.</p>
+      </details>
+      <details class="rv">
+        <summary>Платная ли игра?</summary>
+        <p>Нет. Бесплатно, без рекламы. Покупки необязательны, а в России отключены. Прогресс из беты перенесётся на глобальный запуск.</p>
+      </details>
+      <details class="rv">
+        <summary>Куда вступать в сообщество?</summary>
+        <p>Telegram‑канал t.me/MisfitzCommunity — новости, переводы, установка. Чат сообщества — <a href="https://t.me/MisfitzChat" data-l="chat" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">t.me/MisfitzChat</a>. Автор в X — @BaferWW.</p>
+      </details>
+      <details class="rv">
+        <summary>Это официальный сайт?</summary>
+        <p>Нет. Это фанатский сайт русскоязычного сообщества. Официальный сайт игры — antiherostudios.com. MISFITZ и все связанные материалы принадлежат Antihero Studios.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container foot">
+    <a class="logo" href="#top"><span class="logo-mark">M</span>Misfitz<em>News</em></a>
+    <small>Фанатский проект русскоязычного сообщества. Не связан с Antihero Studios. MISFITZ — товарный знак Antihero Studios Inc.</small>
+    <div class="soc">
+      <a href="https://t.me/MisfitzCommunity" data-l="tg" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.8 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13.1 1.5 11.6c-1-.3-1-1 .2-1.5l18.8-7.2c.9-.3 1.6.2 1.4 1.4z"/></svg></a>
+      <a href="https://x.com/BaferWW" data-l="x" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.9 7.9L23.2 22h-6.4l-5-6.6L6 22H2.9l7.4-8.5L2 2h6.6l4.5 6 5.8-6zm-1.1 18h1.7L7.6 3.9H5.7L17.8 20z"/></svg></a>
+      <a href="https://antiherostudios.com/ru" target="_blank" rel="noopener" aria-label="Официальный сайт MISFITZ"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3a7 7 0 0 1 6.3 4H12a4 4 0 0 0-3.9 3.1L5.6 8.3A7 7 0 0 1 12 5zm-7 7c0-.9.2-1.8.5-2.6L9 14a4 4 0 0 0 3.9 3H9.4A7 7 0 0 1 5 12zm7 7c-.9 0-1.8-.2-2.6-.5L12 16a4 4 0 0 0 3.9-3.1l2.5 2.8A7 7 0 0 1 12 19zm7-7c0 .9-.2 1.8-.5 2.6L15 10a4 4 0 0 0-3.9-3h3.5A7 7 0 0 1 19 12z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<a class="top" href="#top" aria-label="Наверх"></a>
+
+<script>
+// ===== НАСТРОЙКИ: ссылки на твои соцсети. Меняй здесь — обновятся все кнопки на странице =====
+const LINKS = {
+  tg:  'https://t.me/MisfitzCommunity', // Telegram-канал
+  x:   'https://x.com/BaferWW',        // твой X
+  chat:'https://t.me/MisfitzChat'      // чат сообщества
+};
+document.querySelectorAll('[data-l]').forEach(a => { a.href = LINKS[a.dataset.l]; });
+
+// Появление блоков при прокрутке
+const items = document.querySelectorAll('.rv');
+const showAll = () => items.forEach(el => el.classList.add('in'));
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+  items.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(el); });
+  document.documentElement.classList.add('anim');
+  setTimeout(showAll, 2500); // страховка: через 2,5 с всё видно в любом случае
+}
+
+// Кнопка «наверх»
+const top = document.querySelector('.top');
+addEventListener('scroll', () => top.classList.toggle('show', scrollY > 600), { passive: true });
+</script>
+</body>
+</html>
